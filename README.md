@@ -128,7 +128,6 @@ Models/Favorito.cs         Entidad adicional del usuario
 Security/                  Inicialización de roles y errores en español
 Views/                     Vistas MVC y layouts
 database/                  SQL comercial entregado para el examen
-docs/                      Informe Word editable y guía de capturas
 wwwroot/                   CSS, JavaScript y bibliotecas locales
 ```
 
@@ -148,9 +147,8 @@ Se comprobó la compilación y se realizaron pruebas HTTP contra PostgreSQL de r
 
 Las versiones de paquetes de la guía mantienen tres advertencias NuGet: NU1902 en Identity.EntityFrameworkCore 10.0.0 y NU1901 en NuGet.Packaging/NuGet.Protocol 6.12.1, dependencias del scaffolding.
 
-- [Informe Word editable](docs/Informe_PrimeVideo.docx): seis fragmentos principales de código, explicaciones y espacios para figuras.
-- [Guía de capturas](docs/GUIA_CAPTURAS.md): pasos para obtener las evidencias y preparar el PDF final.
+El informe Word editable y la guía de capturas se entregan por separado. La carpeta local `docs/` está excluida del repositorio.
 
 El informe es un borrador editable: completar los datos pendientes, insertar capturas reales y ajustarlo a la plantilla institucional antes de exportar a PDF. SMTP y Google OAuth quedan fuera del desarrollo documentado.
 
-El ZIP de entrega se genera con los archivos versionados, excluyendo `.git`, `bin`, `obj`, `.vs`, `tmp`, publicaciones y secretos. El límite solicitado es 20 MB.
+El ZIP de entrega se genera con los archivos versionados, excluyendo `.git`, `bin`, `obj`, `.vs`, `tmp`, `docs`, publicaciones y secretos. El límite solicitado es 20 MB.

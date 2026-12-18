@@ -1,6 +1,7 @@
 bin/
 obj/
 info/
+/docs/
 .vs/
 .git/
 node_modules/
