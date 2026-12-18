@@ -1,0 +1,15 @@
+﻿@page
+@model Disable2faModel
+@{
+    ViewData["Title"] = "Desactivar MFA";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+<partial name="_StatusMessage" for="StatusMessage" />
+<h2 class="h4 mb-4">Desactivar MFA</h2>
+<div class="mfa-card">
+    <p class="mb-4">Tu cuenta dejará de solicitar el segundo factor. Podrás volver a activarlo con la misma aplicación.</p>
+    <form method="post" class="d-flex flex-wrap gap-2">
+        <button class="btn btn-danger" type="submit">Desactivar MFA</button>
+        <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

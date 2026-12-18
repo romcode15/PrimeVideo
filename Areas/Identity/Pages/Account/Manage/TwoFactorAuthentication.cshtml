@@ -1,0 +1,73 @@
+﻿@page
+@using Microsoft.AspNetCore.Http.Features
+@model TwoFactorAuthenticationModel
+@{
+    ViewData["Title"] = "Seguridad MFA";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+    var consentFeature = HttpContext.Features.Get<ITrackingConsentFeature>();
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+    <h2 class="h4 mb-0">Seguridad MFA</h2>
+    <span class="mfa-status @(Model.Is2faEnabled ? "mfa-status-enabled" : "mfa-status-disabled")">
+        <span aria-hidden="true"></span> @(Model.Is2faEnabled ? "Activada" : "Desactivada")
+    </span>
+</div>
+
+@if (consentFeature?.CanTrack ?? true)
+{
+    <section class="mfa-card mb-3" aria-labelledby="authenticator-title">
+        <div class="d-flex align-items-start gap-3">
+            <div class="mfa-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M12 3 4 6v5c0 5 8 10 8 10s8-5 8-10V6l-8-3Z" stroke="currentColor" stroke-width="1.6"/><path d="m8.5 11.5 2.5 2.5 4.5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            <div>
+                <h3 id="authenticator-title" class="h6 mb-2">Aplicación autenticadora</h3>
+                <p class="text-muted small mb-3">@(Model.Is2faEnabled ? "Tu cuenta solicita un código temporal al iniciar sesión." : "Añade un código temporal a tu inicio de sesión.")</p>
+                <a id="enable-authenticator" asp-page="./EnableAuthenticator" class="btn btn-primary btn-sm">@(Model.Is2faEnabled ? "Ver configuración" : "Configurar MFA")</a>
+            </div>
+        </div>
+    </section>
+
+    @if (Model.Is2faEnabled)
+    {
+        <section class="mfa-card mb-3" aria-labelledby="recovery-title">
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-2">
+                <h3 id="recovery-title" class="h6 mb-0">Códigos de recuperación</h3>
+                <span class="badge rounded-pill @(Model.RecoveryCodesLeft <= 3 ? "text-bg-warning" : "text-bg-light border")">@Model.RecoveryCodesLeft disponibles</span>
+            </div>
+            <p class="text-muted small mb-3">Úsalos si pierdes el acceso a tu aplicación autenticadora.</p>
+            @if (Model.RecoveryCodesLeft <= 3)
+            {
+                <p class="small text-danger mb-3" role="alert">@(Model.RecoveryCodesLeft == 0 ? "No quedan códigos de recuperación. Genera un nuevo conjunto." : "Quedan pocos códigos. Genera un nuevo conjunto.")</p>
+            }
+            <a asp-page="./GenerateRecoveryCodes" class="btn btn-outline-secondary btn-sm">Generar nuevos códigos</a>
+        </section>
+
+        @if (Model.IsMachineRemembered)
+        {
+            <section class="mfa-card mb-3" aria-labelledby="browser-title">
+                <h3 id="browser-title" class="h6">Navegador de confianza</h3>
+                <p class="text-muted small mb-3">Este navegador puede omitir el segundo factor.</p>
+                <form method="post"><button type="submit" class="btn btn-outline-secondary btn-sm">Volver a solicitar el código</button></form>
+            </section>
+        }
+    }
+
+    @if (Model.HasAuthenticator)
+    {
+        <details class="mfa-card mfa-advanced">
+            <summary>Opciones avanzadas</summary>
+            <div class="d-flex flex-wrap gap-2 mt-3">
+                <a id="reset-authenticator" asp-page="./ResetAuthenticator" class="btn btn-outline-secondary btn-sm">Cambiar aplicación</a>
+                @if (Model.Is2faEnabled)
+                {
+                    <a asp-page="./Disable2fa" class="btn btn-outline-danger btn-sm">Desactivar MFA</a>
+                }
+            </div>
+        </details>
+    }
+}
+else
+{
+    <div class="alert alert-warning" role="alert">Debes permitir las cookies de autenticación para configurar MFA.</div>
+}

@@ -1,0 +1,37 @@
+﻿@page
+@model EnableAuthenticatorModel
+@{
+    ViewData["Title"] = "Configurar MFA";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+
+<partial name="_StatusMessage" for="StatusMessage" />
+<h2 class="h4 mb-4">Configurar MFA</h2>
+<div class="mfa-card">
+    <div class="row g-4 align-items-start">
+        <div class="col-lg-5 text-center">
+            <img src="@Model.QrCodeDataUrl" alt="Código QR para vincular tu aplicación autenticadora" width="240" height="240" class="mfa-qr img-fluid" />
+        </div>
+        <div class="col-lg-7">
+            <h3 class="h6">1. Escanea el código QR</h3>
+            <p class="text-muted small mb-3">Usa Google Authenticator o Microsoft Authenticator.</p>
+            <details class="mfa-manual mb-4">
+                <summary>Introducir clave manualmente</summary>
+                <kbd class="mfa-key mt-2">@Model.SharedKey</kbd>
+            </details>
+            <h3 class="h6">2. Confirma el código</h3>
+            <form id="send-code" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger small" role="alert"></div>
+                <label asp-for="Input.Code" class="form-label small">Código de tu aplicación</label>
+                <input asp-for="Input.Code" class="form-control mfa-code" autocomplete="one-time-code" inputmode="numeric" placeholder="000000" aria-describedby="code-error" />
+                <span id="code-error" asp-validation-for="Input.Code" class="text-danger small d-block mt-1"></span>
+                <button type="submit" class="btn btn-primary mt-3">Verificar y activar</button>
+            </form>
+        </div>
+    </div>
+</div>
+<a asp-page="./TwoFactorAuthentication" class="btn btn-link px-0 mt-3">Volver a Seguridad MFA</a>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

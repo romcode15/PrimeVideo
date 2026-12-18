@@ -1,0 +1,15 @@
+﻿@page
+@model ResetAuthenticatorModel
+@{
+    ViewData["Title"] = "Cambiar aplicación autenticadora";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+<partial name="_StatusMessage" for="StatusMessage" />
+<h2 class="h4 mb-4">Cambiar aplicación autenticadora</h2>
+<div class="mfa-card">
+    <p class="mb-4">La clave anterior dejará de funcionar. MFA se desactivará hasta que vincules y verifiques la nueva aplicación.</p>
+    <form id="reset-authenticator-form" method="post" class="d-flex flex-wrap gap-2">
+        <button id="reset-authenticator-button" class="btn btn-danger" type="submit">Cambiar y volver a vincular</button>
+        <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

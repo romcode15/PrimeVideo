@@ -1,0 +1,40 @@
+@page
+@model RegisterModel
+@{
+    Layout = "/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Crear cuenta";
+}
+
+<h1 id="auth-form-title">Crear cuenta</h1>
+
+<form id="registerForm" method="post" asp-route-returnUrl="@Model.ReturnUrl" class="auth-form">
+    <div asp-validation-summary="ModelOnly" class="auth-errors" role="alert"></div>
+    <div class="auth-field">
+        <label asp-for="Input.Email">Correo electrónico</label>
+        <input asp-for="Input.Email" autocomplete="username" inputmode="email" aria-required="true" aria-describedby="email-error" placeholder="tu@correo.com" />
+        <span id="email-error" asp-validation-for="Input.Email" class="auth-field-error"></span>
+    </div>
+    <div class="auth-field">
+        <label asp-for="Input.Password">Contraseña</label>
+        <div class="auth-password">
+            <input asp-for="Input.Password" autocomplete="new-password" aria-required="true" aria-describedby="password-hint password-error" placeholder="Crea una contraseña" />
+            <button type="button" class="auth-password-toggle" data-password-toggle="Input_Password" aria-label="Mostrar contraseña" aria-controls="Input_Password" aria-pressed="false" hidden>Mostrar</button>
+        </div>
+        <span id="password-error" asp-validation-for="Input.Password" class="auth-field-error"></span>
+        <small id="password-hint" class="auth-hint">Mínimo 6 caracteres, mayúscula, minúscula, número y símbolo.</small>
+    </div>
+    <div class="auth-field">
+        <label asp-for="Input.ConfirmPassword">Confirmar contraseña</label>
+        <div class="auth-password">
+            <input asp-for="Input.ConfirmPassword" autocomplete="new-password" aria-required="true" aria-describedby="confirm-error" placeholder="Repite tu contraseña" />
+            <button type="button" class="auth-password-toggle" data-password-toggle="Input_ConfirmPassword" aria-label="Mostrar confirmación de contraseña" aria-controls="Input_ConfirmPassword" aria-pressed="false" hidden>Mostrar</button>
+        </div>
+        <span id="confirm-error" asp-validation-for="Input.ConfirmPassword" class="auth-field-error"></span>
+    </div>
+    <button id="registerSubmit" type="submit" class="auth-submit">Registrarme</button>
+</form>
+<p class="auth-switch">¿Ya tienes una cuenta? <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl">Inicia sesión</a></p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

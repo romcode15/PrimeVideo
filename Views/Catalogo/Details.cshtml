@@ -1,0 +1,13 @@
+@model p2ExamenWeb.Models.PrimeVideo.Content
+@{ ViewData["Title"] = Model.Title; }
+<h1>@Model.Title</h1>
+<dl class="row">
+    <dt class="col-sm-3">Tipo</dt><dd class="col-sm-9">@Model.ContentType</dd>
+    <dt class="col-sm-3">Año</dt><dd class="col-sm-9">@Model.ReleaseYear</dd>
+    <dt class="col-sm-3">Clasificación</dt><dd class="col-sm-9">@(Model.Rating ?? "Sin clasificación")</dd>
+    <dt class="col-sm-3">Duración</dt><dd class="col-sm-9">@Model.DurationText</dd>
+    <dt class="col-sm-3">Géneros</dt><dd class="col-sm-9">@string.Join(", ", Model.Genres.Select(g => g.Name))</dd>
+    <dt class="col-sm-3">Países</dt><dd class="col-sm-9">@string.Join(", ", Model.Countries.Select(c => c.Name))</dd>
+</dl>
+<p>@Model.Description</p>
+<a asp-action="Index" asp-route-pagina="@ViewData["Pagina"]" asp-route-titulo="@ViewData["TituloFiltro"]" asp-route-tipo="@ViewData["TipoFiltro"]">Volver al catálogo</a>

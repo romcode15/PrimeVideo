@@ -1,0 +1,15 @@
+﻿@page
+@model GenerateRecoveryCodesModel
+@{
+    ViewData["Title"] = "Renovar códigos de recuperación";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+<partial name="_StatusMessage" for="StatusMessage" />
+<h2 class="h4 mb-4">Renovar códigos de recuperación</h2>
+<div class="mfa-card">
+    <p class="mb-4">Los códigos anteriores dejarán de funcionar. Guarda los nuevos en un lugar privado para usarlos si pierdes tu dispositivo.</p>
+    <form method="post" class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary" type="submit">Generar nuevos códigos</button>
+        <a asp-page="./TwoFactorAuthentication" class="btn btn-outline-secondary">Cancelar</a>
+    </form>
+</div>

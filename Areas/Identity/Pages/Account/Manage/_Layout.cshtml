@@ -1,0 +1,26 @@
+﻿@{
+    if (ViewData.TryGetValue("ParentLayout", out var parentLayout) && parentLayout !=  null)
+    {
+        Layout = parentLayout.ToString();
+    }
+    else
+    {
+        Layout = "/Views/Shared/_Layout.cshtml";
+    }
+}
+
+<div class="account-settings py-3">
+    <h1 class="h3 mb-4">Mi cuenta</h1>
+    <div class="row g-4">
+        <nav class="col-md-3" aria-label="Configuración de la cuenta">
+            <partial name="_ManageNav" />
+        </nav>
+        <div class="col-md-9">
+            @RenderBody()
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @RenderSection("Scripts", required: false)
+}

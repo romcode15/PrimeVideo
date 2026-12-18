@@ -1,0 +1,17 @@
+@model IReadOnlyList<UsuarioRolViewModel>
+@{ ViewData["Title"] = "Usuarios y roles"; }
+<h1>Usuarios y roles</h1>
+@if (TempData["Mensaje"] is string mensaje) { <div class="alert alert-info">@mensaje</div> }
+<table class="table"><thead><tr><th>Correo</th><th>Rol</th></tr></thead><tbody>
+@foreach (var usuario in Model) {
+    <tr><td>@usuario.Email</td><td>
+        <form asp-action="CambiarRol" method="post" class="d-flex gap-2">
+            <input type="hidden" name="id" value="@usuario.Id" />
+            <select name="rol" class="form-select" aria-label="Rol de @usuario.Email">
+                <option value="Consulta" selected="@(usuario.Rol == "Consulta")">Consulta</option>
+                <option value="Administrador" selected="@(usuario.Rol == "Administrador")">Administrador</option>
+            </select><button class="btn btn-primary">Guardar</button>
+        </form>
+    </td></tr>
+}
+</tbody></table>

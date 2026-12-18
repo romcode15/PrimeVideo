@@ -1,0 +1,13 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+    <h1 class="display-4">PrimeVideo</h1>
+    <p>Consulta películas y series, filtra el catálogo y revisa los detalles de cada título.</p>
+    <a class="btn btn-primary" asp-controller="Catalogo" asp-action="Index">Ver catálogo</a>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a class="btn btn-outline-secondary" asp-area="Identity" asp-page="/Account/Manage/TwoFactorAuthentication">Configurar autenticación en dos pasos</a>
+    }
+</div>

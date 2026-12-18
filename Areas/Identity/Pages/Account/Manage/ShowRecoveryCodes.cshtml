@@ -1,0 +1,18 @@
+﻿@page
+@model ShowRecoveryCodesModel
+@{
+    ViewData["Title"] = "Códigos de recuperación";
+    ViewData["ActivePage"] = ManageNavPages.TwoFactorAuthentication;
+}
+<partial name="_StatusMessage" for="StatusMessage" />
+<h2 class="h4 mb-4">Códigos de recuperación</h2>
+<div class="mfa-card">
+    <p class="text-muted small mb-4">Guárdalos en un lugar privado. Cada código permite iniciar sesión una sola vez si no tienes tu aplicación autenticadora.</p>
+    <div class="mfa-recovery-codes">
+        @foreach (var code in Model.RecoveryCodes)
+        {
+            <code>@code</code>
+        }
+    </div>
+    <a asp-page="./TwoFactorAuthentication" class="btn btn-primary mt-4">Volver a Seguridad MFA</a>
+</div>

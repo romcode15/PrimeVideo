@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#080e18" />
+    <title>@ViewData["Title"] · PrimeVideo</title>
+    <link rel="stylesheet" href="~/css/auth.css" asp-append-version="true" />
+</head>
+<body class="auth-page">
+    <a class="auth-skip" href="#auth-form">Ir al formulario</a>
+    <div class="auth-shell">
+        <header class="auth-header">
+            <a class="auth-brand" asp-area="" asp-controller="Home" asp-action="Index" aria-label="PrimeVideo, inicio">
+                <span class="auth-brand-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="m9 5 11 7-11 7V5Z" fill="currentColor" /></svg></span>
+                prime<span>video</span><span class="auth-brand-dot" aria-hidden="true">.</span>
+            </a>
+        </header>
+        <main class="auth-main">
+            <section id="auth-form" class="auth-form-panel" aria-labelledby="auth-form-title">
+                <div class="auth-form-content">@RenderBody()</div>
+            </section>
+        </main>
+    </div>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/js/auth.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

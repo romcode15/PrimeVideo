@@ -1,0 +1,61 @@
+@model CatalogoViewModel
+@{
+    ViewData["Title"] = "Catálogo";
+    var primeraPaginaVisible = Math.Max(1, Model.Pagina - 2);
+    var ultimaPaginaVisible = Math.Min(Model.TotalPaginas, Model.Pagina + 2);
+}
+<h1>Catálogo PrimeVideo</h1>
+<form method="get" class="row g-3 mb-4">
+    <div class="col-md-6"><label for="titulo" class="form-label">Título</label><input id="titulo" name="titulo" value="@Model.Titulo" class="form-control" /></div>
+    <div class="col-md-3"><label for="tipo" class="form-label">Tipo</label><select id="tipo" name="tipo" class="form-select">
+        <option value="">Todos</option>
+        <option value="MOVIE" selected="@(Model.Tipo == "MOVIE")">Película</option>
+        <option value="TV_SHOW" selected="@(Model.Tipo == "TV_SHOW")">Serie</option>
+    </select></div>
+    <div class="col-md-3 align-self-end"><button class="btn btn-primary">Filtrar</button> <a asp-action="Index" class="btn btn-outline-secondary">Limpiar</a></div>
+</form>
+<div class="d-flex flex-wrap justify-content-between gap-2 mb-3 text-muted small" aria-live="polite">
+    <span>Mostrando @Model.PrimerResultado–@Model.UltimoResultado de @Model.TotalResultados resultados</span>
+    <span>Página @Model.Pagina de @Model.TotalPaginas</span>
+</div>
+<div class="table-responsive"><table class="table table-striped">
+    <thead><tr><th>Título</th><th>Tipo</th><th>Año</th><th>Clasificación</th><th></th></tr></thead>
+    <tbody>@foreach (var item in Model.Contenidos) {
+        <tr><td>@item.Title</td><td>@(item.ContentType == "MOVIE" ? "Película" : item.ContentType == "TV_SHOW" ? "Serie" : "Otro")</td><td>@item.ReleaseYear</td><td>@(item.Rating ?? "Sin clasificación")</td><td><a asp-action="Details" asp-route-id="@item.Id" asp-route-pagina="@Model.Pagina" asp-route-titulo="@Model.Titulo" asp-route-tipo="@Model.Tipo">Detalles</a></td></tr>
+    }
+    @if (Model.TotalResultados == 0) {
+        <tr><td colspan="5" class="text-center text-muted py-4">No se encontraron contenidos con esos filtros.</td></tr>
+    }</tbody>
+</table></div>
+@if (Model.TotalPaginas > 1)
+{
+    <nav aria-label="Páginas del catálogo" class="mt-4">
+        <ul class="pagination pagination-sm flex-wrap justify-content-center gap-1">
+            @if (Model.Pagina > 1) {
+                <li class="page-item"><a class="page-link" asp-action="Index" asp-route-pagina="@(Model.Pagina - 1)" asp-route-titulo="@Model.Titulo" asp-route-tipo="@Model.Tipo" rel="prev">Anterior</a></li>
+            } else {
+                <li class="page-item disabled"><span class="page-link" aria-disabled="true">Anterior</span></li>
+            }
+            @if (primeraPaginaVisible > 1) {
+                <li class="page-item"><a class="page-link" asp-action="Index" asp-route-pagina="1" asp-route-titulo="@Model.Titulo" asp-route-tipo="@Model.Tipo" aria-label="Página 1">1</a></li>
+                @if (primeraPaginaVisible > 2) { <li class="page-item disabled"><span class="page-link">…</span></li> }
+            }
+            @for (var numero = primeraPaginaVisible; numero <= ultimaPaginaVisible; numero++) {
+                @if (numero == Model.Pagina) {
+                    <li class="page-item active"><span class="page-link" aria-current="page">@numero</span></li>
+                } else {
+                    <li class="page-item"><a class="page-link" asp-action="Index" asp-route-pagina="@numero" asp-route-titulo="@Model.Titulo" asp-route-tipo="@Model.Tipo" aria-label="Página @numero">@numero</a></li>
+                }
+            }
+            @if (ultimaPaginaVisible < Model.TotalPaginas) {
+                @if (ultimaPaginaVisible < Model.TotalPaginas - 1) { <li class="page-item disabled"><span class="page-link">…</span></li> }
+                <li class="page-item"><a class="page-link" asp-action="Index" asp-route-pagina="@Model.TotalPaginas" asp-route-titulo="@Model.Titulo" asp-route-tipo="@Model.Tipo" aria-label="Página @Model.TotalPaginas">@Model.TotalPaginas</a></li>
+            }
+            @if (Model.Pagina < Model.TotalPaginas) {
+                <li class="page-item"><a class="page-link" asp-action="Index" asp-route-pagina="@(Model.Pagina + 1)" asp-route-titulo="@Model.Titulo" asp-route-tipo="@Model.Tipo" rel="next">Siguiente</a></li>
+            } else {
+                <li class="page-item disabled"><span class="page-link" aria-disabled="true">Siguiente</span></li>
+            }
+        </ul>
+    </nav>
+}

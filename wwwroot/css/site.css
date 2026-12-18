@@ -1,0 +1,81 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.account-nav {
+  padding: 8px;
+  gap: 4px;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.account-nav .nav-link {
+  border-radius: 7px;
+  font-size: .9rem;
+  padding: 11px 14px;
+}
+
+.mfa-card {
+  padding: 24px;
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.mfa-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  color: #1861ac;
+  border: 1px solid #d8e5f2;
+  border-radius: 10px;
+}
+
+.mfa-icon svg { width: 26px; height: 26px; }
+.mfa-status { display: inline-flex; align-items: center; gap: 7px; padding: 6px 11px; font-size: .75rem; font-weight: 600; border: 1px solid; border-radius: 30px; }
+.mfa-status > span { width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.mfa-status-enabled { color: #146c43; border-color: #badbcc; }
+.mfa-status-disabled { color: #6c757d; border-color: #dee2e6; }
+.mfa-advanced summary, .mfa-manual summary { cursor: pointer; font-size: .875rem; }
+.mfa-advanced summary { font-weight: 500; }
+.mfa-manual summary { color: #1861ac; }
+.mfa-key { display: block; padding: 12px; overflow-wrap: anywhere; white-space: normal; color: #212529; background: #fff; border: 1px solid #dee2e6; font-size: .8rem; line-height: 1.8; }
+.mfa-qr { border: 1px solid #dee2e6; border-radius: 8px; background: #fff; }
+.mfa-code { max-width: 240px; font-size: 1.25rem; letter-spacing: .2em; }
+.mfa-recovery-codes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 440px; }
+.mfa-recovery-codes code { padding: 10px 12px; color: #212529; border: 1px solid #dee2e6; border-radius: 6px; text-align: center; overflow-wrap: anywhere; }
+
+@media (max-width: 575px) {
+  .mfa-card { padding: 18px; }
+}

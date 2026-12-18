@@ -1,0 +1,32 @@
+@page
+@model LoginModel
+@{
+    Layout = "/Views/Shared/_AuthLayout.cshtml";
+    ViewData["Title"] = "Iniciar sesión";
+}
+
+<h1 id="auth-form-title">Iniciar sesión</h1>
+
+<form id="account" method="post" asp-route-returnUrl="@Model.ReturnUrl" class="auth-form">
+    <div asp-validation-summary="ModelOnly" class="auth-errors" role="alert"></div>
+    <div class="auth-field">
+        <label asp-for="Input.Email">Correo electrónico</label>
+        <input asp-for="Input.Email" autocomplete="username" inputmode="email" aria-required="true" aria-describedby="email-error" placeholder="tu@correo.com" />
+        <span id="email-error" asp-validation-for="Input.Email" class="auth-field-error"></span>
+    </div>
+    <div class="auth-field">
+        <label asp-for="Input.Password">Contraseña</label>
+        <div class="auth-password">
+            <input asp-for="Input.Password" autocomplete="current-password" aria-required="true" aria-describedby="password-error" placeholder="Tu contraseña" />
+            <button type="button" class="auth-password-toggle" data-password-toggle="Input_Password" aria-label="Mostrar contraseña" aria-controls="Input_Password" aria-pressed="false" hidden>Mostrar</button>
+        </div>
+        <span id="password-error" asp-validation-for="Input.Password" class="auth-field-error"></span>
+    </div>
+    <label class="auth-checkbox"><input asp-for="Input.RememberMe" /><span>Recordarme</span></label>
+    <button id="login-submit" type="submit" class="auth-submit">Entrar</button>
+</form>
+<p class="auth-switch">¿No tienes cuenta? <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Regístrate</a></p>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

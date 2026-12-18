@@ -1,0 +1,11 @@
+@model ReportesViewModel
+@{ ViewData["Title"] = "Reportes LINQ"; }
+<h1>Reportes LINQ</h1>
+<h2>Distribución del catálogo</h2>
+<table class="table table-striped"><thead><tr><th>Tipo</th><th>Cantidad</th></tr></thead><tbody>
+@foreach (var item in Model.Distribucion) { <tr><td>@item.Tipo</td><td>@item.Cantidad</td></tr> }
+</tbody></table>
+<h2>Cinco años con mayor cantidad de contenido</h2>
+<table class="table table-striped"><thead><tr><th>Año</th><th>Cantidad</th></tr></thead><tbody>
+@foreach (var item in Model.Anios) { <tr><td>@item.Anio</td><td>@item.Cantidad</td></tr> }
+</tbody></table>
